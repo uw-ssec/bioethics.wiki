@@ -2,24 +2,34 @@
 
 ## System Architecture
 
-The Bioethics Project is built on a modern microservices architecture that seamlessly integrates document processing, semantic search, and text generation capabilities through a sophisticated RAG pipeline. The system is split into frontend and backend components, with a core services layer that handles the complex interactions between document retrieval and text generation.
+The Bioethics Project is built on an architecture that seamlessly integrates document processing, semantic search, and text generation capabilities through a sophisticated RAG pipeline. The system is split into frontend and backend components, with a core services layer that handles the complex interactions between document retrieval and text generation.
 
 ### Component Interaction
 ```mermaid
-graph TD
-    A[Streamlit Frontend] -->|HTTP| B[FastAPI Backend]
-    B -->|Query| C[Qdrant Vector Store]
-    B -->|Process| D[Language Models]
-    D -->|Store| C
-    C -->|Results| B
-    B -->|Response| A
-    
-    subgraph RAG Pipeline
-        E[Document Processing] -->|Embed| F[Vector Store]
-        G[Query Processing] -->|Search| F
-        F -->|Retrieve| H[Prompt Template]
-        H -->|Generate| D
+graph LR
+    subgraph Frontend[Frontend]
+        UI[Streamlit]
     end
+
+    subgraph Backend[Backend]
+        API[FastAPI]
+    end
+
+    subgraph Services[Core]
+        R[Retrieval Service]
+        G[Generation Service]
+    end
+
+    UI -->|Request| API
+    API -->|Search| R
+    API -->|Prompt with Retrieval| G
+    R -->|Retrieval Chunks| API
+    G -->|Generated Answers| API
+    API -->|Response| UI
+
+    style Frontend fill:#f0f7ff,stroke:#333,stroke-width:2px
+    style Backend fill:#fff0f0,stroke:#333,stroke-width:2px
+    style Services fill:#f0fff0,stroke:#333,stroke-width:2px
 ```
 
 The frontend, built with Streamlit, provides an intuitive user interface for document upload, template selection, and interaction. It communicates with the backend through RESTful APIs, which coordinate the complex interactions between document processing, vector storage, and text generation services.
