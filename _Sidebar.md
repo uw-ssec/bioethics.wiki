@@ -1,5 +1,5 @@
 * [Home](Home)
-* [Getting Started](Getting-Started)
+* [Getting Started](https://github.com/uw-ssec/bioethics/blob/main/README.md#getting-started)
 * [Architecture](Architecture)
 * [Frontend Guide](Frontend-Guide)
 * [Backend Guide](Backend-Guide)
